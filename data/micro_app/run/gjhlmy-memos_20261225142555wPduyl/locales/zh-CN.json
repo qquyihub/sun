@@ -1,0 +1,7 @@
+{
+  "APP_NAME": "Memos 随记",
+  "APP_DESCRIPTION": "在 Sun-Panel 中快速记录、搜索和浏览 Memos",
+  "NETWORK_DESCRIPTION": "连接用户配置的 Memos 服务并管理笔记",
+  "WIDGET_NAME": "Memos 随记",
+  "WIDGET_DESCRIPTION": "显示最近笔记并快速打开 Memos 工作台"
+}

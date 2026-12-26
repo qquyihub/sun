@@ -1,0 +1,907 @@
+/* =========================================================
+   Sun-Panel V2 · 个性化主题
+   模块：液态玻璃 / 搜索栏 / 项目卡片 / 分组折叠 / 登录页面
+   所有功能独立分区，便于单独调整。
+   ========================================================= */
+
+
+/* 01. 全局参数
+   统一控制玻璃透明度、模糊强度、边框与阴影。 */
+:root {
+    --sp-liquid-blur: 20px;
+    --sp-liquid-saturation: 165%;
+    --sp-liquid-surface: rgba(22, 31, 46, 0.18);
+    --sp-liquid-surface-soft: rgba(22, 31, 46, 0.10);
+    --sp-liquid-highlight: rgba(255, 255, 255, 0.24);
+    --sp-liquid-edge: rgba(255, 255, 255, 0.24);
+    --sp-liquid-edge-top: rgba(255, 255, 255, 0.52);
+    --sp-liquid-shadow: rgba(3, 10, 24, 0.24);
+    --sp-liquid-text: rgba(255, 255, 255, 0.94);
+    --sp-liquid-muted: rgba(255, 255, 255, 0.62);
+    --sp-liquid-radius: 20px;
+}
+
+html.dark,
+html[dark],
+.dark {
+    --sp-liquid-surface: rgba(12, 18, 31, 0.28);
+    --sp-liquid-surface-soft: rgba(12, 18, 31, 0.18);
+    --sp-liquid-edge: rgba(255, 255, 255, 0.20);
+    --sp-liquid-edge-top: rgba(255, 255, 255, 0.42);
+    --sp-liquid-shadow: rgba(0, 0, 0, 0.34);
+}
+
+@media (max-width: 680px) {
+    :root {
+        --sp-liquid-blur: 14px;
+        --sp-liquid-radius: 16px;
+    }
+}
+
+
+/* 02. 页面基础层
+   页面背景保持透明，避免覆盖 Sun-Panel 自身壁纸。 */
+html,
+body,
+#app {
+    background-color: transparent !important;
+}
+
+#app > div,
+#app > div > div {
+    background-color: transparent;
+}
+
+body {
+    color: var(--sp-liquid-text);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+::selection {
+    color: #ffffff;
+    background: rgba(150, 195, 235, 0.32);
+}
+
+
+/* 03. 首页 Logo：去除文字发光、渐变动画和伪标题
+   保留 Sun-Panel 原始文字、字体与排版。 */
+.logo {
+    filter: none !important;
+}
+
+.logo .text-2xl,
+.logo .md\:text-6xl,
+.logo .font-bold {
+    color: inherit !important;
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+    -webkit-text-fill-color: currentColor !important;
+    -webkit-text-stroke: 0 !important;
+    text-shadow: none !important;
+    animation: none !important;
+}
+
+.logo::before,
+.logo::after {
+    content: none !important;
+    display: none !important;
+    filter: none !important;
+    text-shadow: none !important;
+}
+
+
+/* 04. 导航项目卡片：统一液态玻璃
+   只装饰卡片内容层，避免外层网格容器重复出现边框。 */
+.item-card {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.item-card-content {
+    box-sizing: border-box;
+    border: 1px solid var(--sp-liquid-edge) !important;
+    border-top-color: var(--sp-liquid-edge-top) !important;
+    border-radius: 22px !important;
+    background:
+        radial-gradient(
+            ellipse at 16% 0%,
+            rgba(255, 255, 255, 0.24) 0%,
+            rgba(255, 255, 255, 0.08) 28%,
+            transparent 62%
+        ),
+        radial-gradient(
+            ellipse at 100% 100%,
+            rgba(180, 215, 255, 0.13) 0%,
+            transparent 58%
+        ),
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.11),
+            rgba(255, 255, 255, 0.025) 52%,
+            rgba(255, 255, 255, 0.07)
+        ),
+        var(--sp-liquid-surface) !important;
+    -webkit-backdrop-filter: blur(var(--sp-liquid-blur)) saturate(var(--sp-liquid-saturation)) !important;
+    backdrop-filter: blur(var(--sp-liquid-blur)) saturate(var(--sp-liquid-saturation)) !important;
+    box-shadow:
+        0 12px 28px -12px var(--sp-liquid-shadow),
+        0 3px 8px rgba(0, 0, 0, 0.08),
+        inset 0 1px 1px rgba(255, 255, 255, 0.48),
+        inset 1px 0 1px rgba(255, 255, 255, 0.16),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.10) !important;
+    transition:
+        transform 220ms ease,
+        box-shadow 220ms ease,
+        border-color 220ms ease,
+        background 220ms ease !important;
+}
+
+.item-card:focus-within .item-card-content {
+    border-color: rgba(255, 255, 255, 0.54) !important;
+    box-shadow:
+        0 0 0 3px rgba(175, 215, 255, 0.12),
+        0 12px 28px -12px var(--sp-liquid-shadow),
+        inset 0 1px 1px rgba(255, 255, 255, 0.54) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .item-card-no-drag .item-card-content:hover {
+        border-color: rgba(255, 255, 255, 0.46) !important;
+        transform: translateY(-2px);
+        box-shadow:
+            0 18px 34px -14px var(--sp-liquid-shadow),
+            0 4px 10px rgba(0, 0, 0, 0.10),
+            inset 0 1px 2px rgba(255, 255, 255, 0.68),
+            inset 1px 0 1px rgba(255, 255, 255, 0.24) !important;
+    }
+}
+
+
+/* 05. 搜索栏：外层只有一圈玻璃边框
+   清除输入框、图标按钮和图标包装层自带的多余边框。 */
+.search-container {
+    position: relative;
+    box-sizing: border-box;
+    border: 1px solid var(--sp-liquid-edge) !important;
+    border-top-color: var(--sp-liquid-edge-top) !important;
+    border-radius: 18px !important;
+    background:
+        radial-gradient(
+            ellipse at 14% 0%,
+            rgba(255, 255, 255, 0.22),
+            transparent 56%
+        ),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.025)),
+        var(--sp-liquid-surface-soft) !important;
+    -webkit-backdrop-filter: blur(var(--sp-liquid-blur)) saturate(var(--sp-liquid-saturation)) !important;
+    backdrop-filter: blur(var(--sp-liquid-blur)) saturate(var(--sp-liquid-saturation)) !important;
+    box-shadow:
+        0 10px 24px -12px var(--sp-liquid-shadow),
+        inset 0 1px 1px rgba(255, 255, 255, 0.50) !important;
+    overflow: hidden;
+    transition: border-color 200ms ease, box-shadow 200ms ease !important;
+}
+
+.search-container input,
+.search-container .n-input,
+.search-container .n-input-wrapper,
+.search-container .n-input__border,
+.search-container .n-input__state-border,
+.search-container input:focus {
+    color: var(--sp-liquid-text) !important;
+    background: transparent !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+
+.search-container input::placeholder {
+    color: var(--sp-liquid-muted) !important;
+}
+
+.search-container button,
+.search-container [role="button"],
+.search-container .n-button,
+.search-container .n-button__border,
+.search-container .n-button__state-border,
+.search-container .n-button::before,
+.search-container .n-button::after,
+.search-container [class*="icon"],
+.search-container .n-icon,
+.search-container svg {
+    border: 0 !important;
+    outline: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.search-container button,
+.search-container [role="button"],
+.search-container .n-button {
+    min-width: 0 !important;
+    border-radius: 50% !important;
+}
+
+.search-container svg {
+    overflow: visible;
+}
+
+.search-container:focus-within {
+    border-color: var(--sp-liquid-edge-top) !important;
+    box-shadow:
+        0 12px 28px -12px var(--sp-liquid-shadow),
+        0 0 0 3px rgba(175, 215, 255, 0.08),
+        inset 0 1px 1px rgba(255, 255, 255, 0.58) !important;
+}
+
+
+/* 06. 固定工具栏与目录侧栏玻璃效果 */
+.fixed-element,
+.toc-sidebar-box .title-bar-slip,
+.toc-sidebar-expansion {
+    box-sizing: border-box;
+    border: 1px solid var(--sp-liquid-edge) !important;
+    border-top-color: var(--sp-liquid-edge-top) !important;
+    border-radius: 16px !important;
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.025)),
+        var(--sp-liquid-surface) !important;
+    -webkit-backdrop-filter: blur(var(--sp-liquid-blur)) saturate(var(--sp-liquid-saturation)) !important;
+    backdrop-filter: blur(var(--sp-liquid-blur)) saturate(var(--sp-liquid-saturation)) !important;
+    box-shadow:
+        0 10px 24px -12px var(--sp-liquid-shadow),
+        inset 0 1px 1px rgba(255, 255, 255, 0.42) !important;
+}
+
+.toc-sidebar-expansion {
+    overflow: hidden;
+}
+
+
+/* 07. 登录页面背景：使用主页实际壁纸
+   背景层在 Sun-Panel DOM 中紧邻 .login-container，按相邻兄弟关系定位。 */
+#app .background:has(+ .login-container),
+body:has(.login-container) #app > .background,
+body:has(.login-container) #app .background {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+    display: block !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+    filter: none !important;
+    transform: none !important;
+}
+
+html[data-sp-login-home-background] #app .background:has(+ .login-container),
+html[data-sp-login-home-background] body:has(.login-container) #app > .background,
+body:has(.login-container) #app .background {
+    background-image: var(--sp-login-home-background) !important;
+}
+
+/* 页面未渲染原生 .background 节点时的兜底背景层。 */
+html.sp-login-bg-fallback[data-sp-login-home-background] #app::before {
+    position: fixed;
+    z-index: 0;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+    background-image: var(--sp-login-home-background);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+body:has(.login-container) #app {
+    position: relative;
+    isolation: isolate;
+}
+
+body:has(.login-container) .login-container {
+    position: relative !important;
+    z-index: 1 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    min-height: 100vh !important;
+    min-height: 100svh !important;
+    padding: 34px 18px !important;
+}
+
+
+/* 08. 登录卡片：宽屏双栏液态玻璃布局 */
+.login-container .login-card[data-sp-glass-layout="1"] {
+    position: relative !important;
+    z-index: 2 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    width: 920px !important;
+    max-width: min(94vw, 1080px) !important;
+    min-height: 540px !important;
+    margin: 20px auto !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(255, 255, 255, 0.38) !important;
+    border-top-color: rgba(255, 255, 255, 0.70) !important;
+    border-radius: 30px !important;
+    background:
+        radial-gradient(ellipse at 14% 0%, rgba(255, 255, 255, 0.28), transparent 48%),
+        radial-gradient(ellipse at 100% 100%, rgba(165, 210, 255, 0.17), transparent 52%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.035) 52%, rgba(255, 255, 255, 0.09)),
+        rgba(16, 25, 42, 0.22) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+    backdrop-filter: blur(28px) saturate(180%) !important;
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.32),
+        0 5px 18px rgba(0, 0, 0, 0.12),
+        inset 0 1px 1px rgba(255, 255, 255, 0.76),
+        inset 1px 0 1px rgba(255, 255, 255, 0.24),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.15) !important;
+}
+
+.login-container .login-card[data-sp-glass-layout="1"] > .n-card__content {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    min-height: 540px !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    background: transparent !important;
+}
+
+
+/* 09. 登录页面左侧欢迎展示区
+   不使用主页 logoText / 作者名称，只显示通用欢迎信息与站点图标。 */
+.custom-brand-side {
+    position: relative;
+    z-index: 0;
+    display: flex !important;
+    flex: 1 1 52% !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    min-height: 100% !important;
+    padding: 54px 42px !important;
+    overflow: hidden;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 18% 8%, rgba(255, 255, 255, 0.24), transparent 48%),
+        radial-gradient(ellipse at 100% 100%, rgba(140, 190, 245, 0.12), transparent 56%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.018)) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(170%);
+    backdrop-filter: blur(24px) saturate(170%);
+    border-right: 1px solid rgba(255, 255, 255, 0.20);
+}
+
+.custom-brand-side::before,
+.custom-brand-side::after {
+    position: absolute;
+    z-index: 0;
+    width: 280px;
+    height: 280px;
+    content: "";
+    pointer-events: none;
+    border-radius: 50%;
+    filter: blur(2px);
+}
+
+.custom-brand-side::before {
+    top: -150px;
+    left: -110px;
+    background: radial-gradient(circle, rgba(185, 220, 255, 0.20), transparent 70%);
+}
+
+.custom-brand-side::after {
+    right: -140px;
+    bottom: -160px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.13), transparent 70%);
+}
+
+.custom-brand-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+}
+
+.custom-brand-logo {
+    display: block;
+    width: 88px !important;
+    height: 88px !important;
+    object-fit: contain !important;
+    padding: 14px !important;
+    border: 1px solid rgba(255, 255, 255, 0.36) !important;
+    border-radius: 26px !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    box-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.16),
+        inset 0 1px 1px rgba(255, 255, 255, 0.42) !important;
+}
+
+.custom-brand-title {
+    margin: 0 !important;
+    padding: 0 !important;
+    color: rgba(255, 255, 255, 0.97) !important;
+    font-size: clamp(28px, 3vw, 36px) !important;
+    font-weight: 650 !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0.08em;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.24) !important;
+}
+
+.custom-brand-slogan {
+    max-width: 300px;
+    color: rgba(255, 255, 255, 0.74) !important;
+    font-size: 13px !important;
+    line-height: 1.9 !important;
+    letter-spacing: 0.08em;
+}
+
+
+/* 10. 登录页面右侧表单区 */
+.custom-form-side {
+    position: relative;
+    display: flex !important;
+    flex: 1 1 48% !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    padding: 48px 48px !important;
+    color: rgba(255, 255, 255, 0.94) !important;
+    background:
+        radial-gradient(ellipse at 88% 0%, rgba(255, 255, 255, 0.18), transparent 48%),
+        linear-gradient(150deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.018)),
+        rgba(10, 18, 32, 0.14) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(175%);
+    backdrop-filter: blur(26px) saturate(175%);
+}
+
+.custom-form-heading {
+    margin: 0 0 26px !important;
+    padding: 0 !important;
+}
+
+.custom-form-heading__title {
+    margin: 0 !important;
+    color: rgba(255, 255, 255, 0.96) !important;
+    font-size: 25px !important;
+    font-weight: 650 !important;
+    line-height: 1.35 !important;
+    letter-spacing: 0.06em;
+}
+
+.custom-form-heading__description {
+    margin-top: 9px !important;
+    color: rgba(255, 255, 255, 0.60) !important;
+    font-size: 12px !important;
+    line-height: 1.7 !important;
+}
+
+.custom-form-side > .mb-5 {
+    align-self: flex-end;
+    margin-bottom: 16px !important;
+}
+
+.custom-form-side form.n-form {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    width: 100% !important;
+    gap: 11px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.custom-form-side .n-form-item-label,
+.custom-form-side label,
+.custom-form-side .n-checkbox__label {
+    color: rgba(255, 255, 255, 0.84) !important;
+}
+
+.custom-form-side .n-input,
+.custom-form-side .n-select {
+    color: rgba(255, 255, 255, 0.96) !important;
+    background: rgba(255, 255, 255, 0.075) !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    border-radius: 13px !important;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.10) !important;
+}
+
+.custom-form-side .n-input-wrapper,
+.custom-form-side .n-input__border,
+.custom-form-side .n-input__state-border {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.custom-form-side .n-input input,
+.custom-form-side input {
+    color: rgba(255, 255, 255, 0.96) !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.custom-form-side input::placeholder {
+    color: rgba(255, 255, 255, 0.44) !important;
+}
+
+.custom-form-side .n-input:focus-within,
+.custom-form-side .n-input--focus,
+.custom-form-side .n-select:focus-within {
+    border-color: rgba(255, 255, 255, 0.58) !important;
+    box-shadow:
+        0 0 0 3px rgba(190, 225, 255, 0.12),
+        inset 0 1px 1px rgba(255, 255, 255, 0.16) !important;
+}
+
+.custom-form-side .n-button--primary,
+.custom-form-side .login-button,
+.custom-form-side button[type="submit"] {
+    min-height: 46px;
+    margin-top: 12px !important;
+    color: #fff !important;
+    font-weight: 650 !important;
+    letter-spacing: 0.10em;
+    border: 1px solid rgba(255, 255, 255, 0.34) !important;
+    border-radius: 14px !important;
+    background: linear-gradient(120deg, rgba(75, 133, 190, 0.92), rgba(92, 108, 178, 0.92)) !important;
+    box-shadow:
+        0 10px 24px rgba(25, 55, 95, 0.25),
+        inset 0 1px 1px rgba(255, 255, 255, 0.34) !important;
+    transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease !important;
+}
+
+.custom-form-side .n-button--primary:hover,
+.custom-form-side .login-button:hover,
+.custom-form-side button[type="submit"]:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.custom-form-side .n-button:not(.n-button--primary) {
+    color: rgba(255, 255, 255, 0.86) !important;
+}
+
+.custom-form-side .n-button--primary:active,
+.custom-form-side button[type="submit"]:active {
+    transform: translateY(0) scale(0.985);
+    filter: brightness(0.98);
+}
+
+.custom-form-side button:disabled,
+.custom-form-side .n-button--disabled {
+    opacity: 0.58 !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+    filter: none !important;
+}
+
+.custom-login-home-link {
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    margin-top: 18px;
+    padding: 4px 12px;
+    color: rgba(255, 255, 255, 0.66) !important;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-decoration: none !important;
+    border-radius: 999px;
+    transition: color 160ms ease, background-color 160ms ease;
+}
+
+.custom-login-home-link:hover,
+.custom-login-home-link:focus-visible {
+    color: #fff !important;
+    background: rgba(255, 255, 255, 0.10);
+    outline: none;
+}
+
+
+/* 11. 登录页清理
+   取消原版权/自定义作者伪元素，登录卡片只保留通用登录文案。 */
+.login-container .copyright,
+.login-container [class*="copyright"] {
+    display: none !important;
+}
+
+.login-container .copyright::before,
+.login-container .copyright::after,
+.login-container [class*="copyright"]::before,
+.login-container [class*="copyright"]::after {
+    content: none !important;
+    display: none !important;
+}
+
+.login-container .login-title,
+.login-container .custom-brand-title,
+.login-container .custom-form-heading__title {
+    text-shadow: none !important;
+}
+
+.login-container .n-form-item-feedback__line,
+.login-container .n-form-item-feedback {
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+}
+
+
+/* 12. 项目卡片逐行居中
+   JS 只平移未铺满的行，不修改原生网格列数和卡片尺寸。 */
+.item-card-container.sp-center .item-card-box[data-sp-dx] {
+    position: relative !important;
+    left: var(--sp-dx, 0px) !important;
+}
+
+.item-card-container.sp-center.item-card-move .item-card-box[data-sp-dx] {
+    position: static !important;
+    left: auto !important;
+}
+
+
+/* 13. 分组编辑弹窗中的内容置中开关 */
+.sp-switch {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 22px;
+    border-radius: 11px;
+    cursor: pointer;
+    outline: none;
+    background: rgba(128, 128, 128, 0.35);
+    transition: background-color 220ms ease, box-shadow 180ms ease;
+}
+
+.sp-switch__rail {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.sp-switch__button {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+    transition: left 220ms ease;
+}
+
+.sp-switch[aria-checked="true"] {
+    background: var(--n-primary-color, #4b9e5f);
+}
+
+.sp-switch[aria-checked="true"] .sp-switch__button {
+    left: 20px;
+}
+
+.sp-switch:focus-visible {
+    box-shadow: 0 0 0 3px rgba(75, 158, 95, 0.26);
+}
+
+.sp-switch--disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.sp-center-note {
+    margin-top: 4px;
+    color: rgba(128, 128, 128, 0.85);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.sp-center-item.n-form-item .n-form-item-blank {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+
+/* 14. 分组折叠：按钮融入真实分组标题行 */
+.item-card-group .sp-title {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    text-align: left !important;
+}
+
+.item-card-group .sp-title > .sp-toggle {
+    display: inline-grid !important;
+    flex: 0 0 25px !important;
+    place-items: center !important;
+    width: 25px !important;
+    height: 25px !important;
+    min-width: 25px !important;
+    margin: 0 0 0 auto !important;
+    padding: 0 !important;
+    color: rgba(255, 255, 255, 0.72) !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    outline: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    opacity: 0.72;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity 160ms ease, background-color 160ms ease, color 160ms ease !important;
+}
+
+.item-card-group .sp-title > .sp-toggle:hover,
+.item-card-group .sp-title > .sp-toggle:focus-visible {
+    color: #fff !important;
+    background: rgba(255, 255, 255, 0.10) !important;
+    opacity: 1;
+}
+
+.item-card-group .sp-title > .sp-toggle:focus-visible {
+    outline: 2px solid rgba(190, 225, 255, 0.55) !important;
+    outline-offset: 2px;
+}
+
+.sp-toggle .sp-arrow {
+    display: block;
+    width: 7px;
+    height: 7px;
+    margin-top: -3px;
+    border-right: 1.6px solid currentColor;
+    border-bottom: 1.6px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 180ms ease;
+}
+
+.sp-toggle[aria-expanded="false"] .sp-arrow {
+    margin-top: 0;
+    transform: rotate(-45deg);
+}
+
+.item-card-group .sp-collapse-content {
+    overflow: hidden;
+    transition: opacity 160ms ease, visibility 160ms ease;
+}
+
+.item-card-group.sp-collapsed .sp-collapse-content {
+    visibility: hidden !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    margin-block: 0 !important;
+    padding-block: 0 !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+
+/* 15. 小屏幕登录布局 */
+@media (max-width: 760px) {
+    body:has(.login-container) .login-container {
+        align-items: flex-start !important;
+        padding: 18px 12px !important;
+    }
+
+    .login-container .login-card[data-sp-glass-layout="1"] {
+        width: 94vw !important;
+        max-width: 94vw !important;
+        min-height: 0 !important;
+        margin: 8px auto !important;
+        border-radius: 24px !important;
+    }
+
+    .login-container .login-card[data-sp-glass-layout="1"] > .n-card__content {
+        flex-direction: column !important;
+        min-height: 0 !important;
+    }
+
+    .custom-brand-side {
+        flex: 0 0 auto !important;
+        min-height: 190px !important;
+        padding: 28px 20px !important;
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .custom-brand-content {
+        gap: 12px;
+    }
+
+    .custom-brand-logo {
+        width: 58px !important;
+        height: 58px !important;
+        padding: 8px !important;
+        border-radius: 18px !important;
+    }
+
+    .custom-brand-title {
+        font-size: 24px !important;
+    }
+
+    .custom-brand-slogan {
+        font-size: 11px !important;
+    }
+
+    .custom-form-side {
+        flex: 1 1 auto !important;
+        padding: 30px 26px !important;
+    }
+
+    .custom-form-side input {
+        min-height: 44px;
+        font-size: 16px !important;
+    }
+
+    .custom-form-heading {
+        margin-bottom: 18px !important;
+    }
+
+    .custom-login-home-link {
+        margin-top: 12px;
+    }
+}
+
+@media (max-width: 420px) {
+    .custom-form-side {
+        padding: 24px 18px !important;
+    }
+}
+
+
+/* 16. 性能与兼容性
+   减少动态效果偏好下关闭过渡；低版本浏览器使用实色半透明底。 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .item-card-content,
+    .search-container,
+    .fixed-element,
+    .toc-sidebar-box .title-bar-slip,
+    .toc-sidebar-expansion,
+    .login-container .login-card[data-sp-glass-layout="1"] {
+        background: rgba(24, 34, 52, 0.88) !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .item-card-content,
+    .sp-toggle,
+    .sp-toggle .sp-arrow,
+    .sp-switch,
+    .sp-switch__button,
+    .custom-form-side .n-button--primary,
+    .custom-form-side button[type="submit"],
+    .custom-login-home-link,
+    .sp-collapse-content {
+        transition: none !important;
+        transform: none !important;
+    }
+}

@@ -1,0 +1,7 @@
+{
+  "APP_NAME": "Hitokoto",
+  "APP_DESCRIPTION": "Display random hitokoto",
+  "NETWORK_DESCRIPTION": "Customizable API endpoint",
+  "WIDGET_HITOKOTO_NAME": "Hitokoto",
+  "WIDGET_HITOKOTO_DESCRIPTION": "Display random hitokoto"
+}

@@ -1,0 +1,50 @@
+{
+  "appJsonVersion": "1.0",
+  "microAppId": "ddapan-iframe-widget",
+  "version": "1.0.1",
+  "apiVersion": "1.0.15",
+  "author": "ddapan",
+  "entry": "main.js",
+  "icon": "logo.svg",
+  "components": {
+    "pages": {
+      "iframe-widget-config": {
+        "background": "#f8fafc"
+      },
+      "iframe-widget-page": {
+        "background": "#ffffff"
+      }
+    },
+    "widgets": {
+      "iframe-widget": {
+        "configComponentName": "iframe-widget-config",
+        "size": [
+          "1x1",
+          "1x2",
+          "2x1",
+          "2x2",
+          "2x4",
+          "4x4",
+          "1xfull"
+        ],
+        "background": "",
+        "isModifyBackground": false
+      }
+    }
+  },
+  "permissions": [],
+  "dataNodes": {},
+  "networkDomains": [],
+  "appInfo": {
+    "zh-CN": {
+      "appName": "网页嵌入",
+      "description": "在 Sun-Panel 小部件和弹窗中嵌入网页。",
+      "networkDescription": "iframe 将由浏览器直接访问用户配置的网址。"
+    },
+    "en-US": {
+      "appName": "Iframe Widget",
+      "description": "Embed web pages in a Sun-Panel widget and window.",
+      "networkDescription": "The browser directly loads user-configured iframe URLs."
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "APP_NAME": "随机一言",
+  "APP_DESCRIPTION": "显示随机一言的小部件",
+  "NETWORK_DESCRIPTION": "可自定义 API 地址",
+  "WIDGET_HITOKOTO_NAME": "随机一言",
+  "WIDGET_HITOKOTO_DESCRIPTION": "显示随机一言的小部件"
+}

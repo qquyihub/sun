@@ -1,0 +1,7 @@
+{
+  "APP_NAME": "Memos Notes",
+  "APP_DESCRIPTION": "Capture, search, and browse Memos from Sun-Panel",
+  "NETWORK_DESCRIPTION": "Connect to the configured Memos instance and manage notes",
+  "WIDGET_NAME": "Memos Notes",
+  "WIDGET_DESCRIPTION": "Show the latest note and open the Memos workspace"
+}

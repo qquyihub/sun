@@ -1,0 +1,46 @@
+{
+  "appJsonVersion": "1.1",
+  "microAppId": "yumo-hitokoto",
+  "version": "2.3.0",
+  "apiVersion": "1.0.19",
+  "author": "yumo",
+  "entry": "main.js",
+  "icon": "logo.png",
+  "components": {
+    "pages": {
+      "hitokoto": {
+        "background": ""
+      }
+    },
+    "widgets": {
+      "hitokoto-widget": {
+        "configComponentName": "hitokoto",
+        "size": [
+          "1x2",
+          "2x2",
+          "2x4",
+          "1xfull"
+        ],
+        "background": "",
+        "isModifyBackground": false
+      }
+    }
+  },
+  "permissions": [
+    "network"
+  ],
+  "dataNodes": {},
+  "networkDomains": [
+    "v1.hitokoto.cn"
+  ],
+  "appInfo": {
+    "appName": "$t:APP_NAME",
+    "description": "$t:APP_DESCRIPTION",
+    "networkDescription": "$t:NETWORK_DESCRIPTION"
+  },
+  "locales": {
+    "zh-CN": "zh-CN.json",
+    "en-US": "en-US.json"
+  },
+  "defaultLocale": "zh-CN"
+}

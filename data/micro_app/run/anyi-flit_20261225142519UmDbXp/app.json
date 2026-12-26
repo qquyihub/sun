@@ -1,0 +1,68 @@
+{
+  "appJsonVersion": "1.1",
+  "author": "anyi",
+  "version": "1.0.0",
+  "entry": "main.js",
+  "icon": "icon.png",
+  "debug": false,
+  "appInfo": {
+    "appName": "飞笺 Flit",
+    "description": "随手一掷,落纸成笺。待办、备忘、剪贴,写下即各归其位——到期与重复由语义识别,不动正文一字。数据栖身面板账号,跨设备如影随形;删除可追,置顶随心,重复粘贴自动归一。收件流里微微歪斜的纸条,是未整理的思绪;完成的那张,轻盈飞走。",
+    "networkDescription": "零外部网络请求,数据仅存于面板数据节点(dataNode)"
+  },
+  "locales": {
+    "zh-CN": "zh-CN.json",
+    "en-US": "en-US.json"
+  },
+  "defaultLocale": "zh-CN",
+  "permissions": [
+    "dataNode"
+  ],
+  "dataNodes": {
+    "flit/data": {
+      "scope": "user",
+      "isPublic": false
+    },
+    "flit/meta": {
+      "scope": "user",
+      "isPublic": false
+    }
+  },
+  "microAppId": "anyi-flit",
+  "apiVersion": "1.0.19",
+  "components": {
+    "pages": {
+      "flit-config": {
+        "type": "config",
+        "width": 980,
+        "height": 680,
+        "resize": true,
+        "background": "",
+        "backgroundDark": ""
+      },
+      "flit-main": {
+        "type": "main",
+        "width": 920,
+        "height": 680,
+        "resize": true,
+        "background": "",
+        "backgroundDark": ""
+      }
+    },
+    "widgets": {
+      "flit-widget": {
+        "configComponentName": "flit-config",
+        "widgetName": "飞笺",
+        "widgetDescription": "一掷即记:待办 / 备忘 / 粘贴板,跨设备如影随形",
+        "sort": 10,
+        "size": [
+          "1x1",
+          "2x2",
+          "2x4",
+          "4x4"
+        ],
+        "background": ""
+      }
+    }
+  }
+}

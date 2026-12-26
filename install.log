@@ -1,0 +1,11 @@
+[system] Preparing volume directory...
+[system] Running install container ghcr.io/pterodactyl/installers:alpine...
+[install] [altare] Pulling hslr/sun-panel:latest
+[install] [altare] Unpacking layer 1 of 5
+[install] [altare] Unpacking layer 2 of 5
+[install] [altare] Unpacking layer 3 of 5
+[install] [altare] Unpacking layer 4 of 5
+[install] [altare] Unpacking layer 5 of 5
+[install] [altare] Fetching the runner
+[install] [altare] Installed hslr/sun-panel:latest (53M)
+[system] Installation completed successfully.
